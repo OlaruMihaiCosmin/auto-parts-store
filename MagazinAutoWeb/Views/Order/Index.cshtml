@@ -1,0 +1,75 @@
+@model IEnumerable<MagazinAutoWeb.Models.Comanda>
+@{
+    ViewData["Title"] = "Istoric Comenzi";
+    var esteAdmin = User.IsInRole("Admin");
+}
+
+<section class="container my-5 pt-5">
+    <h2 class="text-white mb-4 animate__animated animate__fadeInDown">
+        @(esteAdmin ? "Toate comenzile (Admin)" : "Istoricul comenzilor mele")
+    </h2>
+
+    <div class="bg-white rounded shadow p-4 animate__animated animate__fadeInUp">
+        @if (!Model.Any())
+        {
+            <p class="text-muted text-center mb-0">Nu există comenzi înregistrate.</p>
+        }
+        else
+        {
+            <div class="table-responsive">
+                <table class="table table-hover align-middle">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>ID Comandă</th>
+                            <th>Data</th>
+                            <th>Client</th>
+                            <th>Total</th>
+                            <th>Plată</th>
+                            <th>Status</th>
+                            @if (esteAdmin)
+                            {
+                                <th>Schimbă status</th>
+                            }
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            var status = string.IsNullOrEmpty(item.Status) ? "În procesare" : item.Status;
+                            var badgeClass = status switch
+                            {
+                                "Livrată" => "bg-success",
+                                "Anulată" => "bg-danger",
+                                "Expediată" => "bg-info text-dark",
+                                _ => "bg-warning text-dark"
+                            };
+
+                            <tr>
+                                <td class="fw-bold">#@item.Id</td>
+                                <td>@item.DataComanda.ToString("dd/MM/yyyy HH:mm")</td>
+                                <td>@(string.IsNullOrEmpty(item.NumeClient) ? "-" : item.NumeClient)</td>
+                                <td class="text-primary fw-bold">@item.Total RON</td>
+                                <td>@(string.IsNullOrEmpty(item.MetodaPlata) ? "-" : item.MetodaPlata)</td>
+                                <td><span class="badge @badgeClass">@status</span></td>
+                                @if (esteAdmin)
+                                {
+                                    <td>
+                                        <form asp-action="UpdateStatus" asp-route-id="@item.Id" method="post" class="d-flex gap-2">
+                                            <select name="status" class="form-select form-select-sm" style="max-width: 150px;">
+                                                @foreach (var s in MagazinAutoWeb.Controllers.OrderController.StatusuriPermise)
+                                                {
+                                                    <option value="@s" selected="@(s == status ? "selected" : null)">@s</option>
+                                                }
+                                            </select>
+                                            <button type="submit" class="btn btn-sm btn-outline-primary">Salvează</button>
+                                        </form>
+                                    </td>
+                                }
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+    </div>
+</section>

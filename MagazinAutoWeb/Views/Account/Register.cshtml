@@ -1,0 +1,40 @@
+﻿@model MagazinAutoWeb.ViewModels.RegisterViewModel
+@{
+    ViewData["Title"] = "Înregistrare";
+}
+
+<div class="container my-5 pt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow animate__animated animate__fadeInUp">
+                <div class="card-header bg-primary text-white text-center">
+                    <h4>Creare Cont Nou</h4>
+                </div>
+                <div class="card-body p-4">
+                    <form asp-action="Register" method="post">
+                        <div asp-validation-summary="All" class="text-danger"></div>
+
+                        <div class="mb-3">
+                            <label asp-for="NumeComplet" class="form-label">Nume și Prenume</label>
+                            <input asp-for="NumeComplet" class="form-control" placeholder="Ion Popescu" />
+                        </div>
+                        <div class="mb-3">
+                            <label asp-for="Email" class="form-label">Email</label>
+                            <input asp-for="Email" class="form-control" placeholder="nume@exemplu.ro" />
+                        </div>
+                        <div class="mb-3">
+                            <label asp-for="Parola" class="form-label">Parola</label>
+                            <input asp-for="Parola" class="form-control" />
+                        </div>
+
+                        <button type="submit" class="btn btn-primary w-100">Înregistrează-te</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

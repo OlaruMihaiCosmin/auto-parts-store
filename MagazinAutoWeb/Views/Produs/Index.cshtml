@@ -1,0 +1,47 @@
+﻿@model IEnumerable<MagazinAutoWeb.Models.Produs>
+@{
+    ViewData["Title"] = "Panou Admin - Produse";
+}
+
+<section class="container my-5 pt-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>Gestionare Produse (Admin)</h2>
+        <a asp-action="Create" class="btn btn-success"><i class="bi bi-plus-circle"></i> Adaugă Produs Nou</a>
+    </div>
+
+    <div class="table-responsive bg-white rounded shadow-sm p-3">
+        <table class="table table-hover table-bordered align-middle text-center">
+            <thead class="table-dark">
+                <tr>
+                    <th>Poză</th>
+                    <th>Nume Produs</th>
+                    <th>Preț</th>
+                    <th>Stoc</th>
+                    <th>Acțiuni</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (!Model.Any())
+                {
+                    <tr><td colspan="5" class="text-center text-muted">Nu există niciun produs în baza de date.</td></tr>
+                }
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td><img src="@item.ImaginePath" alt="Poză" style="width:50px; height:50px; object-fit:cover; border-radius:5px;" /></td>
+                        <td class="fw-bold">@item.Nume</td>
+                        <td class="text-success">@item.Pret RON</td>
+                        <td>@item.Stoc buc.</td>
+                        <td>
+                            <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-primary"><i class="bi bi-pencil"></i> Editează</a>
+
+                            <form asp-action="Delete" asp-route-id="@item.Id" method="post" class="d-inline">
+                                <button type="submit" class="btn btn-sm btn-danger" onclick="return confirm('Sigur vrei să ștergi acest produs?')"><i class="bi bi-trash"></i> Șterge</button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</section>

@@ -1,0 +1,23 @@
+﻿@model MagazinAutoWeb.Models.Categorie
+@{
+    ViewData["Title"] = "Create Category";
+}
+
+<div class="container my-5 pt-5">
+    <div class="card shadow col-md-6 mx-auto">
+        <div class="card-header bg-success text-white"><h4>Create Category</h4></div>
+        <div class="card-body">
+            <form asp-action="Create" method="post">
+                <div class="mb-3">
+                    <label asp-for="Nume" class="form-label">Category Name</label>
+                    <input asp-for="Nume" class="form-control" required />
+                </div>
+                <div class="mb-3">
+                    <label asp-for="Descriere" class="form-label">Description</label>
+                    <textarea asp-for="Descriere" class="form-control" rows="3" required></textarea>
+                </div>
+                <button type="submit" class="btn btn-success w-100">Save</button>
+            </form>
+        </div>
+    </div>
+</div>

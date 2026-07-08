@@ -1,0 +1,99 @@
+﻿@using Microsoft.AspNetCore.Identity
+@using MagazinAutoWeb.Models
+@inject UserManager<ApplicationUser> UserManager
+
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Magazin Auto</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/animate.css@4.1.1/animate.min.css">
+    <link rel="stylesheet" href="~/css/style.css" asp-append-version="true" />
+</head>
+<body>
+    <div class="animated-background">
+        <div class="tool-icons">
+            <i class="bi bi-wrench animate-rotate"></i>
+            <i class="bi bi-nut animate-rotate-delay"></i>
+            <i class="bi bi-gear animate-rotate"></i>
+            <i class="bi bi-tools animate-rotate-delay"></i>
+            <i class="bi bi-wrench animate-rotate"></i>
+            <i class="bi bi-nut animate-rotate-delay"></i>
+        </div>
+    </div>
+
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-dark fixed-top bg-dark shadow-sm">
+            <div class="container">
+                <div class="d-flex align-items-center">
+                    <a class="navbar-brand" asp-controller="Home" asp-action="Index">Magazin Auto</a>
+                    <a class="nav-link text-white-50 ms-3 d-none d-lg-block" asp-controller="Contact" asp-action="Index">Contact</a>
+                </div>
+
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav ms-auto align-items-center">
+                        <li class="nav-item"><a class="nav-link" asp-controller="Home" asp-action="Index">Acasă</a></li>
+                        <li class="nav-item"><a class="nav-link" asp-controller="Catalog" asp-action="Index">Catalog</a></li>
+                        <li class="nav-item"><a class="nav-link" asp-controller="Cart" asp-action="Index">Coș</a></li>
+
+                        @if (User.Identity!.IsAuthenticated)
+                        {
+                            <li class="nav-item"><a class="nav-link" asp-controller="Order" asp-action="Index">Comenzi</a></li>
+                        }
+
+                        @if (User.Identity!.IsAuthenticated)
+                        {
+                            var currentUser = await UserManager.GetUserAsync(User);
+                            var profilePic = currentUser?.ProfilPicturePath ?? "/images/profile.jpg";
+                            var displayName = !string.IsNullOrEmpty(currentUser?.NumeComplet) ? currentUser.NumeComplet : User.Identity?.Name;
+
+                            <li class="nav-item dropdown ms-lg-3">
+                                <a class="nav-link dropdown-toggle text-white fw-bold d-flex align-items-center" href="#" id="navDrop" data-bs-toggle="dropdown">
+                                    <img src="@profilePic" alt="Profile" class="rounded-circle me-2 bg-white" style="width: 30px; height: 30px; object-fit: cover;">
+                                    @displayName
+                                </a>
+                                <ul class="dropdown-menu dropdown-menu-end">
+                                    <li><a class="dropdown-item" asp-controller="Account" asp-action="Profile">Profilul meu</a></li>
+                                    @if (User.IsInRole("Admin"))
+                                    {
+                                        <li><a class="dropdown-item text-danger fw-bold" asp-controller="Produs" asp-action="Index">Panou Admin Produse</a></li>
+                                    }
+                                    <li><hr class="dropdown-divider"></li>
+                                    <li>
+                                        <form asp-controller="Account" asp-action="Logout" method="post">
+                                            <button class="btn btn-link dropdown-item text-dark">Deconectare</button>
+                                        </form>
+                                    </li>
+                                </ul>
+                            </li>
+                        }
+                        else
+                        {
+                            <li class="nav-item"><a class="nav-link" asp-controller="Account" asp-action="Login">Login</a></li>
+                            <li class="nav-item"><a class="nav-link btn btn-primary text-white ms-2 px-3" asp-controller="Account" asp-action="Register">Register</a></li>
+                        }
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main role="main" class="main-content pb-3">
+        @RenderBody()
+    </main>
+
+    <footer class="footer bg-dark text-white text-center py-4">
+        <p class="mb-0">&copy; 2026 Magazin Auto</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

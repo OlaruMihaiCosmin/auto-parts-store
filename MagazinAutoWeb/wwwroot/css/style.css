@@ -1,0 +1,204 @@
+﻿/* General Styles */
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: transparent;
+  color: #333;
+  margin: 0;
+  padding: 0;
+}
+body {
+  padding-top: 60px; /* Ajustat pentru navbar fixat */
+}
+
+/* Navbar */
+.navbar {
+  background-color: #1a1a1a;
+}
+.navbar-brand {
+  font-weight: bold;
+  font-size: 1.8rem;
+  color: #ff5722 !important;
+}
+.navbar-nav .nav-link {
+  font-size: 1.1rem;
+  margin-right: 15px;
+  color: #fff;
+}
+.navbar-nav .nav-link.active,
+.navbar-nav .nav-link:hover {
+  color: #ff5722;
+}
+
+/* ------------------------------- */
+/* Fundal animat cu unelte (ADĂUGAT) */
+/* ------------------------------- */
+.animated-background {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: #909290;
+  z-index: -1;
+  opacity: 0.9;
+}
+
+.tool-icons i {
+  position: absolute;
+  font-size: 4rem;
+  color: rgba(230, 160, 20, 1); /* Auriu #FFD700 cu opacitate 15% */
+  animation: toolRotation 25s infinite linear;
+  text-shadow: 0 0 8px rgba(255, 215, 0, 0.3); /* Efect de strălucire */
+}
+
+@keyframes toolRotation {
+  0% { 
+    transform: rotate(0deg) translateX(-100px) rotate(0deg);
+    filter: brightness(1); 
+  }
+  50% { filter: brightness(1.2); } /* Animatie de stralucire */
+  100% { 
+    transform: rotate(360deg) translateX(100px) rotate(-360deg);
+    filter: brightness(1);
+  }
+}
+/* Poziționare iconițe (ADĂUGAT) */
+.tool-icons i:nth-child(1) { top: 15%; left: 5%; }
+.tool-icons i:nth-child(2) { top: 80%; left: 85%; }
+.tool-icons i:nth-child(3) { top: 40%; left: 70%; }
+.tool-icons i:nth-child(4) { top: 65%; left: 15%; }
+.tool-icons i:nth-child(5) { top: 25%; left: 90%; }
+.tool-icons i:nth-child(6) { top: 55%; left: 45%; }
+
+/* Restul codului rămâne NESCHIMBAT */
+/* Hero Section */
+.hero {
+    position: relative;
+    background: url('../images/hero-bg.jpg') no-repeat center center;
+    background-size: cover;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: #fff;
+}
+.hero-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 1;
+}
+.hero-content {
+  position: relative;
+  z-index: 2;
+  padding: 0 20px;
+}
+.hero h1 {
+  font-size: 3.5rem;
+}
+.hero p {
+  font-size: 1.5rem;
+  margin: 20px 0;
+}
+.hero .btn {
+  padding: 15px 30px;
+  font-size: 1.2rem;
+  background-color: #ff5722;
+  border: none;
+  transition: background-color 0.3s;
+  color: #fff;
+}
+.hero .btn:hover {
+  background-color: #e64a19;
+}
+
+/* About Section */
+.about {
+  padding: 60px 0;
+}
+.about h2 {
+  font-size: 2.5rem;
+  font-weight: bold;
+  margin-bottom: 20px;
+}
+
+/* Features Section */
+.features {
+  padding: 60px 0;
+  background-color: transparent;
+}
+.feature-card {
+  transition: transform 0.10s;
+  border: none;
+}
+.feature-card:hover {
+  transform: translateY(-10px);
+}
+.feature-card i {
+  font-size: 3rem;
+  color: #ff5722;
+}
+.feature-card h5 {
+  margin-top: 15px;
+  font-weight: bold;
+}
+
+/* Testimonials Section */
+.testimonials {
+  padding: 60px 0;
+  background-color: transparent;
+}
+
+.testimonials .card {
+  border: none;
+  background-color: #fff;
+  padding: 20px;
+  margin: 10px 0;
+}
+
+/* Call to Action Section */
+.cta {
+  padding: 60px 0;
+}
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh; /* Înălțimea minimă a paginii = viewport height */
+}
+
+.main-content {
+  flex: 1; /* Ocupă tot spațiul disponibil */
+}
+
+.footer {
+  margin-top: auto; /* Împinge footerul în jos */
+  background-color: #1a1a1a;
+  color: #fff;
+  padding: 40px 0;
+  text-align: center;
+}
+
+/* Footer */
+.footer {
+  background-color: #1a1a1a;
+  color: #fff;
+  padding: 40px 0;
+  text-align: center;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .hero h1 {
+    font-size: 2.5rem;
+  }
+  .hero p {
+    font-size: 1.2rem;
+  }
+  .about h2 {
+    font-size: 2rem;
+  }
+}

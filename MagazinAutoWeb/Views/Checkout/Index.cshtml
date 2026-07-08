@@ -1,0 +1,90 @@
+@model MagazinAutoWeb.ViewModels.CheckoutViewModel
+@{
+    ViewData["Title"] = "Finalizare comandă";
+    var cart = ViewBag.Cart as List<MagazinAutoWeb.ViewModels.CartItem> ?? new List<MagazinAutoWeb.ViewModels.CartItem>();
+}
+
+<section class="container my-5 pt-5">
+    <div class="card shadow animate__animated animate__fadeInUp col-md-8 mx-auto">
+        <div class="card-header bg-success text-white text-center">
+            <h4><i class="bi bi-cart-check"></i> Finalizare comandă</h4>
+        </div>
+        <div class="card-body p-4">
+
+            <h5 class="fw-bold mb-3">Rezumatul comenzii</h5>
+            <div class="table-responsive mb-4">
+                <table class="table table-sm align-middle">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Produs</th>
+                            <th class="text-center">Cantitate</th>
+                            <th class="text-end">Subtotal</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in cart)
+                        {
+                            <tr>
+                                <td>@item.Nume</td>
+                                <td class="text-center">@item.Cantitate</td>
+                                <td class="text-end">@item.Total RON</td>
+                            </tr>
+                        }
+                    </tbody>
+                    <tfoot>
+                        <tr class="fw-bold">
+                            <td colspan="2">Total de plată</td>
+                            <td class="text-end text-success">@cart.Sum(c => c.Total) RON</td>
+                        </tr>
+                    </tfoot>
+                </table>
+            </div>
+
+            <p class="text-muted mb-4 text-center">Te rugăm să completezi datele de livrare înainte de a plasa comanda.</p>
+
+            <form asp-controller="Checkout" asp-action="Process" method="post">
+                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+                <div class="mb-3">
+                    <label asp-for="NumeClient" class="form-label fw-bold">Nume și Prenume</label>
+                    <input asp-for="NumeClient" class="form-control" placeholder="Ion Popescu">
+                    <span asp-validation-for="NumeClient" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="AdresaLivrare" class="form-label fw-bold">Adresă de livrare</label>
+                    <input asp-for="AdresaLivrare" class="form-control" placeholder="Craiova, Str. Exemplu, Nr. 1">
+                    <span asp-validation-for="AdresaLivrare" class="text-danger"></span>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="Telefon" class="form-label fw-bold">Telefon</label>
+                        <input asp-for="Telefon" type="tel" class="form-control" placeholder="07XXXXXXXX">
+                        <span asp-validation-for="Telefon" class="text-danger"></span>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="MetodaPlata" class="form-label fw-bold">Metoda de plată</label>
+                        <select asp-for="MetodaPlata" class="form-select">
+                            <option value="Ramburs">Plată la livrare (Ramburs)</option>
+                            <option value="Card">Card Online</option>
+                        </select>
+                    </div>
+                </div>
+
+                <hr class="my-4">
+
+                <div class="d-flex justify-content-between align-items-center">
+                    <a asp-controller="Cart" asp-action="Index" class="btn btn-outline-secondary">Înapoi la coș</a>
+                    <button type="submit" class="btn btn-success btn-lg px-5">
+                        Plasează comanda <i class="bi bi-arrow-right-circle"></i>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

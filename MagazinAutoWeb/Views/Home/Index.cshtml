@@ -1,0 +1,91 @@
+﻿@{
+    ViewData["Title"] = "Acasă";
+}
+
+<section class="hero">
+    <div class="hero-overlay"></div>
+    <div class="hero-content container text-center">
+        <h1 class="animate__animated animate__fadeInDown">Bine ai venit la Magazin Auto</h1>
+        <p class="animate__animated animate__fadeInUp">Cel mai tare site de piese auto – Inovează-ți mașina cu piese de top!</p>
+        <a asp-controller="Catalog" asp-action="Index" class="btn animate__animated animate__pulse animate__infinite">Descoperă acum</a>
+    </div>
+</section>
+
+<section class="about container my-5">
+    <div class="row align-items-center">
+        <div class="col-md-6">
+            <img src="~/images/about.jpg" class="img-fluid rounded animate__animated animate__zoomIn" alt="Despre noi">
+        </div>
+        <div class="col-md-6">
+            <h2 class="animate__animated animate__fadeInLeft">Despre Magazin Auto</h2>
+            <p class="animate__animated animate__fadeInLeft">Suntem pasionați de mașini și oferim cele mai bune piese auto de pe piață. De la piese de performanță la accesorii de stil, avem tot ce ai nevoie pentru a-ți transforma experiența de condus.</p>
+            <a asp-controller="Catalog" asp-action="Index" class="btn btn-primary animate__animated animate__fadeInUp">Vezi catalogul</a>
+        </div>
+    </div>
+</section>
+
+<section class="features container my-5">
+    <div class="row text-center">
+        <div class="col-md-4 mb-4">
+            <div class="feature-card p-4 shadow-sm animate__animated animate__fadeInUp bg-white">
+                <i class="bi bi-speedometer2 h1 text-primary"></i>
+                <h3 class="mt-3">Performanță</h3>
+                <p class="text-muted">Piese auto de top pentru performanțe maxime.</p>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-4">
+            <div class="feature-card p-4 shadow-sm animate__animated animate__fadeInUp bg-white" style="animation-delay: 0.3s;">
+                <i class="bi bi-gear h1 text-success"></i>
+                <h3 class="mt-3">Inovație</h3>
+                <p class="text-muted">Tehnologie de ultimă oră pentru mașina ta.</p>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-4">
+            <div class="feature-card p-4 shadow-sm animate__animated animate__fadeInUp bg-white" style="animation-delay: 0.6s;">
+                <i class="bi bi-award h1 text-danger"></i>
+                <h3 class="mt-3">Calitate</h3>
+                <p class="text-muted">Piese auto garantate pentru siguranță și durabilitate.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="testimonials container my-5">
+    <div class="text-center mb-4">
+        <h2>Ce spun clienții noștri</h2>
+    </div>
+    <div class="row">
+        <div class="col-md-4">
+            <div class="card shadow-sm p-3 animate__animated animate__fadeInUp">
+                <div class="card-body">
+                    <p class="card-text">"Am găsit cele mai bune piese auto, iar serviciul este impecabil!"</p>
+                    <h6 class="card-subtitle mb-2 text-muted">Ion, București</h6>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card shadow-sm p-3 animate__animated animate__fadeInUp" style="animation-delay: 0.3s;">
+                <div class="card-body">
+                    <p class="card-text">"Recomand Magazin Auto oricui caută calitate și prețuri corecte!"</p>
+                    <h6 class="card-subtitle mb-2 text-muted">Mihai, Craiova</h6>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card shadow-sm p-3 animate__animated animate__fadeInUp" style="animation-delay: 0.6s;">
+                <div class="card-body">
+                    <p class="card-text">"Experiența de cumpărare a fost una excepțională. Piese de top și livrare rapidă!"</p>
+                    <h6 class="card-subtitle mb-2 text-muted">Alex, Timișoara</h6>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="cta container text-center my-5">
+    <h2 class="animate__animated animate__fadeInUp">Pregătit să îți upgradezi mașina?</h2>
+    <p class="animate__animated animate__fadeInUp">Descoperă acum gama noastră variată de piese auto!</p>
+    <a asp-controller="Catalog" asp-action="Index" class="btn btn-lg btn-primary animate__animated animate__pulse animate__infinite">Începe acum</a>
+</section>

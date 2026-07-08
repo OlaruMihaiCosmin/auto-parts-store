@@ -1,0 +1,25 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.37027.9
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MagazinAutoWeb", "MagazinAutoWeb.csproj", "{301061E9-56D5-473B-8716-A0C6DD1D327C}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{301061E9-56D5-473B-8716-A0C6DD1D327C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{301061E9-56D5-473B-8716-A0C6DD1D327C}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{301061E9-56D5-473B-8716-A0C6DD1D327C}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{301061E9-56D5-473B-8716-A0C6DD1D327C}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {36A839A8-9229-4A52-B51E-70222B288E0E}
+	EndGlobalSection
+EndGlobal

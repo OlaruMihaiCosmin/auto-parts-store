@@ -1,0 +1,36 @@
+﻿@model MagazinAutoWeb.ViewModels.LoginViewModel
+@{
+    ViewData["Title"] = "Autentificare";
+}
+
+<div class="container my-5 pt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-5">
+            <div class="card shadow animate__animated animate__fadeInDown">
+                <div class="card-header bg-dark text-white text-center">
+                    <h4>Intră în cont</h4>
+                </div>
+                <div class="card-body p-4">
+                    <form asp-action="Login" method="post">
+                        <div asp-validation-summary="All" class="text-danger"></div>
+
+                        <div class="mb-3">
+                            <label asp-for="Email" class="form-label">Email</label>
+                            <input asp-for="Email" class="form-control" placeholder="nume@exemplu.ro" />
+                        </div>
+                        <div class="mb-3">
+                            <label asp-for="Parola" class="form-label">Parola</label>
+                            <input asp-for="Parola" class="form-control" />
+                        </div>
+
+                        <button type="submit" class="btn btn-dark w-100">Autentificare</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

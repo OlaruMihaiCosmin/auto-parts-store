@@ -1,0 +1,23 @@
+﻿@{
+    ViewData["Title"] = "Comandă Plasată";
+}
+
+<section class="container my-5 pt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6 text-center">
+            <div class="card shadow p-5 animate__animated animate__zoomIn">
+                <div class="mb-4">
+                    <i class="bi bi-check-circle-fill text-success" style="font-size: 5rem;"></i>
+                </div>
+                <h2 class="fw-bold mb-3">Comanda ta a fost înregistrată cu succes!</h2>
+                <p class="text-muted fs-5 mb-4">
+                    Mulțumim că ai ales Magazin Auto! Vei primi un email de confirmare în scurt timp, iar un operator te va contacta pentru livrare.
+                </p>
+                <div class="d-grid gap-2">
+                    <a asp-controller="Home" asp-action="Index" class="btn btn-primary btn-lg">Înapoi la Pagina Principală</a>
+                    <a asp-controller="Catalog" asp-action="Index" class="btn btn-outline-secondary">Continuă Cumpărăturile</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

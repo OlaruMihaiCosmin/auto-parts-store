@@ -1,0 +1,63 @@
+﻿@model MagazinAutoWeb.Models.Produs
+@{
+    ViewData["Title"] = "Adaugă Produs";
+}
+
+<section class="container my-5 pt-5">
+    <div class="card shadow animate__animated animate__fadeInUp col-md-8 mx-auto">
+        <div class="card-header bg-success text-white">
+            <h4>Adaugă Produs Nou</h4>
+        </div>
+        <div class="card-body p-4">
+            <form asp-action="Create" method="post" enctype="multipart/form-data">
+                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+                <div class="mb-3">
+                    <label asp-for="Nume" class="form-label">Nume Produs</label>
+                    <input asp-for="Nume" class="form-control" required />
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Descriere" class="form-label">Descriere</label>
+                    <textarea asp-for="Descriere" class="form-control" rows="3" required></textarea>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="ImagineUpload" class="form-label">Poză Produs</label>
+                    <input asp-for="ImagineUpload" type="file" class="form-control" accept="image/*" />
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="Pret" class="form-label">Preț (RON)</label>
+                        <input asp-for="Pret" type="number" step="0.01" class="form-control" required />
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="Stoc" class="form-label">Stoc (Bucăți)</label>
+                        <input asp-for="Stoc" type="number" class="form-control" required />
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="CategorieId" class="form-label">Categorie</label>
+                        <select asp-for="CategorieId" class="form-select" asp-items="ViewBag.Categorii" required>
+                            <option value="">-- Alege Categoria --</option>
+                        </select>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="FurnizorId" class="form-label">Furnizor</label>
+                        <select asp-for="FurnizorId" class="form-select" asp-items="ViewBag.Furnizori" required>
+                            <option value="">-- Alege Furnizorul --</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="d-flex justify-content-between mt-4">
+                    <a asp-action="Index" class="btn btn-secondary">Înapoi la listă</a>
+                    <button type="submit" class="btn btn-success px-5">Salvează Produsul</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</section>

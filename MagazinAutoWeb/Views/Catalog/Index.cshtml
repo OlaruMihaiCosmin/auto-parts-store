@@ -1,0 +1,79 @@
+﻿@model IEnumerable<MagazinAutoWeb.Models.Produs>
+@{
+    ViewData["Title"] = "Catalog";
+}
+
+<section class="hero" style="height: 50vh; background: url('/images/catalog-bg.jpg') no-repeat center center; background-size: cover;">
+    <div class="hero-overlay"></div>
+    <div class="hero-content container text-center">
+        <h1 class="animate__animated animate__fadeInDown">Catalog de Piese Auto</h1>
+        <p class="animate__animated animate__fadeInUp">Descoperă cele mai bune piese auto pentru orice mașină.</p>
+    </div>
+</section>
+
+<section class="container my-5">
+
+    <div class="row mb-4 bg-white p-3 rounded shadow-sm mx-0 align-items-center animate__animated animate__fadeIn">
+        <div class="col-md-12">
+            <form asp-action="Index" method="get" class="row g-2 align-items-center">
+
+                <div class="col-md-4">
+                    <label class="form-label fw-bold small text-muted mb-1"><i class="bi bi-tags"></i> Filtrează după Categorie:</label>
+                    <select name="categoryId" class="form-select shadow-sm">
+                        <option value="">-- Toate Categoriile --</option>
+                        @foreach (var cat in ViewBag.Categories)
+                        {
+                            <option value="@cat.Id" selected="@(ViewBag.CurrentCategory == cat.Id ? "selected" : null)">@cat.Nume</option>
+                        }
+                    </select>
+                </div>
+
+                <div class="col-md-4">
+                    <label class="form-label fw-bold small text-muted mb-1"><i class="bi bi-sort-down"></i> Sortează după:</label>
+                    <select name="sortOrder" class="form-select shadow-sm">
+                        <option value="">Sortare implicită (A-Z)</option>
+                        <option value="price_asc" selected="@(ViewBag.CurrentSort == "price_asc" ? "selected" : null)">Preț: Mic -> Mare</option>
+                        <option value="price_desc" selected="@(ViewBag.CurrentSort == "price_desc" ? "selected" : null)">Preț: Mare -> Mic</option>
+                    </select>
+                </div>
+
+                <div class="col-md-4 d-flex align-items-end mt-auto">
+                    <button type="submit" class="btn btn-primary w-100 shadow-sm">
+                        <i class="bi bi-funnel-fill"></i> Aplică Filtrele
+                    </button>
+                </div>
+
+            </form>
+        </div>
+    </div>
+
+    <div class="row">
+        @if (!Model.Any())
+        {
+            <div class="col-12 text-center py-5 animate__animated animate__fadeIn">
+                <i class="bi bi-search" style="font-size: 3rem; color: #ccc;"></i>
+                <h3 class="text-muted mt-3">Nu am găsit produse conform filtrelor selectate.</h3>
+                <a asp-action="Index" class="btn btn-outline-primary mt-2">Resetează filtrele</a>
+            </div>
+        }
+
+        @foreach (var item in Model)
+        {
+            <div class="col-md-4 mb-4">
+                <div class="card shadow-sm animate__animated animate__fadeInUp h-100">
+                    <img src="@item.ImaginePath" class="card-img-top" alt="@item.Nume" style="height: 250px; object-fit: cover;">
+                    <div class="card-body d-flex flex-column">
+                        <h5 class="card-title fw-bold">@item.Nume</h5>
+                        <p class="card-text text-success fw-bold fs-5">@item.Pret RON</p>
+
+                        <p class="card-text text-muted flex-grow-1">
+                            @(item.Descriere != null && item.Descriere.Length > 60 ? item.Descriere.Substring(0, 60) + "..." : item.Descriere)
+                        </p>
+
+                        <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-primary mt-auto w-100">Detalii Produs</a>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</section>
